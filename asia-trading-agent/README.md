@@ -53,6 +53,19 @@ Symbols: ['BTC/USDT', 'ETH/USDT', 'BNB/USDT']   Interval: 900s   Sandbox: Binanc
 
 `Ctrl-C` stops the loop after the current cycle finishes.
 
+## Run with Docker
+
+```bash
+cd asia-trading-agent
+cp .env.example .env       # fill in keys
+docker compose up -d --build
+docker compose logs -f agent
+```
+
+The container runs as a non-root user, persists `portfolio.json` to a named
+volume (`portfolio`), and reads credentials from `.env`. Stop with
+`docker compose down`; the volume keeps your paper portfolio between runs.
+
 ## Config
 
 All knobs are env vars (see `.env.example`):
