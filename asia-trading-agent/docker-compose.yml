@@ -1,0 +1,19 @@
+services:
+  agent:
+    build: .
+    image: asia-trading-agent:latest
+    container_name: asia-trading-agent
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - portfolio:/data
+    # Crypto is 24/7, but if you want to throttle to Asia hours, control it
+    # via INTERVAL_SECONDS or a host-side cron rather than docker.
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import sys, anthropic, ccxt; sys.exit(0)'"]
+      interval: 1m
+      timeout: 10s
+      retries: 3
+
+volumes:
+  portfolio:
